@@ -4,7 +4,7 @@
 
 > Community project, not affiliated with Anthropic.
 
-![The House of Claude](docs/house.svg)
+![The House of Claude](https://raw.githubusercontent.com/SabrinaNOMA/house-of-claude/main/docs/house.svg)
 
 Most multi-agent setups ask the agents to behave. This one borrows the Toyota house from lean manufacturing instead: quality is built into the process, the line stops when something is wrong, and the rules live in the tooling, not in a prompt.
 
