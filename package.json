@@ -1,0 +1,12 @@
+{
+  "name": "house-of-claude",
+  "version": "0.1.0",
+  "description": "A lean way to build with several Claude sessions: spec, code and control meet only on a board the human controls. One MCP server, three faces.",
+  "keywords": ["mcp", "claude", "claude-code", "multi-agent", "lean", "jidoka"],
+  "license": "MIT",
+  "author": "Sabrina Boudefar",
+  "bin": { "house-of-claude": "src/main.js" },
+  "files": ["src", "roles", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" }
+}
