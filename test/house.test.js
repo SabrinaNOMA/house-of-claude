@@ -104,6 +104,9 @@ test('init makes three ready folders, and each finds the shared board by itself'
     assert.equal(cfg.env.HOUSE_ROLE, role);
     assert.ok(!JSON.stringify(cfg).includes(here), 'no absolute path to write');
     assert.ok(fs.existsSync(path.join(here, role, 'CLAUDE.md')));
+    const deny = JSON.parse(fs.readFileSync(path.join(here, role, '.claude', 'settings.json'), 'utf8')).permissions.deny;
+    assert.match(deny[0], /^Read\(\/\/[^:]*\/\.house\/\*\*\)$/, 'board closed to the Read tool, in the //path form Claude Code enforces');
+    assert.ok(deny.includes('Bash(npx house-of-claude approve:*)'), 'approve is the human\'s hand');
   }
   const prev = process.cwd(); delete process.env.HOUSE_DIR;
   try { process.chdir(path.join(here, 'code')); assert.equal(fs.realpathSync(open().root), fs.realpathSync(path.join(here, '.house'))); } finally { process.chdir(prev); }

@@ -1,6 +1,6 @@
 {
   "name": "house-of-claude",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A lean way to build with several Claude sessions: spec, code and control meet only on a board the human controls. One MCP server, three faces.",
   "keywords": ["mcp", "claude", "claude-code", "multi-agent", "lean", "jidoka"],
   "license": "MIT",

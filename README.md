@@ -105,6 +105,12 @@ Open each folder as its own Claude Code session (terminal `claude`, or a session
 
 For a real project, make `code/` a worktree of your repository (`git worktree add ../my-house/code`) and copy its `.mcp.json` and `CLAUDE.md` in.
 
+### What holds the rules, and what does not
+
+The MCP server holds the rules for every session that goes through it. `init` also writes a `.claude/settings.json` in each folder so Claude Code's own permissions close the side doors: the Read and Edit tools are refused on `.house/`, and `approve`, `reject` and `node -e` are refused in the terminal. Tested with a real session: all four refused, the house tools still work.
+
+This stops a session drifting around the board by accident. It is not a sandbox: a session with an unrestricted terminal can still reach the files another way (`cat`, a script). For a hard wall, run each session in its own OS user or container, or keep the terminal on ask.
+
 Manual setup instead: in any folder, `claude mcp add house -e HOUSE_ROLE=code -- npx -y house-of-claude` (set `HOUSE_DIR` if the board is not in a parent folder).
 
 ## Walkthrough

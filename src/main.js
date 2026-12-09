@@ -21,6 +21,19 @@ function init(here = process.cwd()) {
     const dir = path.join(here, role);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, '.mcp.json'), JSON.stringify({ mcpServers: { house: { ...run, env: { HOUSE_ROLE: role } } } }, null, 2) + '\n');
+    // Claude Code's own permissions close the side doors: a session reaches the board through its MCP tools only,
+    // never by reading .house, loading the package's code, or running the human's approve command.
+    // An absolute rule is enforced only as //<path>, a Windows drive as //c/... (lower case, no colon).
+    const abs = '/' + path.join(here, '.house').replace(/\\/g, '/').replace(/^([A-Za-z]):/, (_, d) => '/' + d.toLowerCase()), cmds = ['npx house-of-claude', 'npx -y house-of-claude', 'house-of-claude'];
+    fs.mkdirSync(path.join(dir, '.claude'), { recursive: true });
+    fs.writeFileSync(path.join(dir, '.claude', 'settings.json'), JSON.stringify({
+      enabledMcpjsonServers: ['house'],
+      permissions: {
+        allow: ['mcp__house'],
+        deny: [`Read(${abs}/**)`, `Edit(${abs}/**)`,
+          ...cmds.flatMap(c => [`Bash(${c} approve:*)`, `Bash(${c} reject:*)`]), 'Bash(node -e:*)', 'Bash(node --eval:*)', 'Bash(node -p:*)'],
+      },
+    }, null, 2) + '\n');
     const claude = path.join(dir, 'CLAUDE.md');
     if (!fs.existsSync(claude)) fs.copyFileSync(path.join(__dirname, '..', 'roles', role + '.CLAUDE.md'), claude);
   }
